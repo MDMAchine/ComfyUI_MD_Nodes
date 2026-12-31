@@ -374,3 +374,15 @@ See [`LICENSE.md`](LICENSE.md) for full details.
 █▓▒░                                                                   ░▒▓█
 ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
 ```
+
+---
+
+## MDMAchine Audio Ecosystem
+
+Part of the broader [MDMAchine Audio](https://mdmachine.audio) DSP and local audio generation ecosystem:
+
+- **[MDMAchine Audio](https://mdmachine.audio)** - Native C++ physics-modeled VST3/AU/CLAP mastering and synthesis suite (THERMION, FRACTURE, DIAMOND, EQUILIBRIUM, FIDELITY X, POTENTIAL).
+- **[BALANCE](https://github.com/MDMAchine/BALANCE)** - Free loudness, true-peak, stereo, and spectrum reference meter.
+- **[BOUNCE](https://github.com/MDMAchine/BOUNCE)** - Open-source (MPL-2.0) Rust DSP + Flutter BS.1770-4 offline audio converter and analyzer.
+- **[HOT-STEP LINK](https://github.com/MDMAchine/hs-link)** - Open-source (AGPL-3.0) DAW plugin and standalone bridge for local AI music generation.
+- **Open Diffusion & Audio Math (GPL-3.0):** [MD-Diffusion-Suite](https://github.com/MDMAchine/MD-Diffusion-Suite) (80+ guiders, schedulers & solvers), [MD-Trajectory-Anchor](https://github.com/MDMAchine/MD-Trajectory-Anchor), [MD-Wave-Suite](https://github.com/MDMAchine/MD-Wave-Suite), [STORM-Sampler](https://github.com/MDMAchine/STORM-Sampler), [MD-HAP-Scheduler](https://github.com/MDMAchine/MD-HAP-Scheduler), [MD-Causal-Scheduler](https://github.com/MDMAchine/MD-Causal-Scheduler), and [MD-Audio-VAE-Tiled](https://github.com/MDMAchine/MD-Audio-VAE-Tiled).
