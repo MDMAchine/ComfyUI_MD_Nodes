@@ -1,0 +1,257 @@
+<svg width="100%" viewBox="0 0 690 350" xmlns="http://www.w3.org/2000/svg" role="img">
+<title>ComfyUI_MD_Nodes - 71 Custom Nodes for Diffusion, Audio Mastering and Workflow Ops - MDMAchine Audio</title>
+<desc>Tri-panel animated studio telemetry header showing Diffusion Samplers and Schedulers, Audio Mastering DSP Spectrum, and Guardian System Telemetry with glowing particles and scanline sweep</desc>
+
+<defs>
+  <!-- Glow Filters -->
+  <filter id="f-glow" x="-60%" y="-60%" width="220%" height="220%">
+    <feGaussianBlur in="SourceGraphic" stdDeviation="4.0" result="b"/>
+    <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+  </filter>
+  <filter id="f-line" x="-20%" y="-100%" width="140%" height="300%">
+    <feGaussianBlur in="SourceGraphic" stdDeviation="1.8" result="b"/>
+    <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+  </filter>
+  <filter id="f-title" x="-8%" y="-50%" width="116%" height="200%">
+    <feGaussianBlur in="SourceGraphic" stdDeviation="4.5" result="b"/>
+    <feColorMatrix in="b" type="matrix"
+      values="0 0 0 0 0
+              0 0.58 0.92 0 0
+              0 0 0 0 0
+              0 0 0 0.85 0" result="tinted"/>
+    <feMerge><feMergeNode in="tinted"/><feMergeNode in="SourceGraphic"/></feMerge>
+  </filter>
+  <filter id="f-scan" x="-200%" y="0" width="500%" height="100%">
+    <feGaussianBlur stdDeviation="2.5 0"/>
+  </filter>
+
+  <!-- Gradients -->
+  <linearGradient id="g-bg" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%"   stop-color="#0c1220"/>
+    <stop offset="100%" stop-color="#070b12"/>
+  </linearGradient>
+  <linearGradient id="g-panel" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%"   stop-color="#0e1726" stop-opacity="0.92"/>
+    <stop offset="100%" stop-color="#080e18" stop-opacity="0.96"/>
+  </linearGradient>
+  <linearGradient id="g-scan" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%"   stop-color="#00d4ff" stop-opacity="0.0"/>
+    <stop offset="25%"  stop-color="#00d4ff" stop-opacity="0.55"/>
+    <stop offset="75%"  stop-color="#00d4ff" stop-opacity="0.55"/>
+    <stop offset="100%" stop-color="#00d4ff" stop-opacity="0.0"/>
+  </linearGradient>
+  <linearGradient id="g-cyan" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0%"   stop-color="#00e5ff"/>
+    <stop offset="100%" stop-color="#3b82f6"/>
+  </linearGradient>
+  <linearGradient id="g-amber" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0%"   stop-color="#f59e0b"/>
+    <stop offset="55%"  stop-color="#38bdf8"/>
+    <stop offset="100%" stop-color="#00e5ff"/>
+  </linearGradient>
+  <linearGradient id="g-bar" x1="0" y1="1" x2="0" y2="0">
+    <stop offset="0%"   stop-color="#1d4ed8" stop-opacity="0.65"/>
+    <stop offset="55%"  stop-color="#38bdf8" stop-opacity="0.88"/>
+    <stop offset="100%" stop-color="#f59e0b" stop-opacity="0.95"/>
+  </linearGradient>
+  <linearGradient id="g-emerald" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0%"   stop-color="#22d3ee"/>
+    <stop offset="100%" stop-color="#10b981"/>
+  </linearGradient>
+</defs>
+
+<!-- Background -->
+<rect width="690" height="350" fill="url(#g-bg)"/>
+
+<!-- Subtle Engineering Gridlines -->
+<g stroke="#142235" stroke-width="0.5" opacity="0.75">
+  <line x1="0" y1="70"  x2="690" y2="70"/>
+  <line x1="0" y1="140" x2="690" y2="140"/>
+  <line x1="0" y1="210" x2="690" y2="210"/>
+  <line x1="0" y1="280" x2="690" y2="280"/>
+  <line x1="115" y1="0" x2="115" y2="350"/>
+  <line x1="230" y1="0" x2="230" y2="350"/>
+  <line x1="345" y1="0" x2="345" y2="350"/>
+  <line x1="460" y1="0" x2="460" y2="350"/>
+  <line x1="575" y1="0" x2="575" y2="350"/>
+</g>
+
+<!-- Horizontal Scanline Sweep Beam -->
+<rect x="-12" y="0" width="6" height="350" fill="url(#g-scan)" filter="url(#f-scan)">
+  <animate attributeName="x" values="-12;702" dur="5.8s" repeatCount="indefinite"/>
+  <animate attributeName="opacity" values="0;0.85;0.85;0" keyTimes="0;0.08;0.92;1" dur="5.8s" repeatCount="indefinite"/>
+</rect>
+
+<!-- Header Title + Subtitle -->
+<text x="345" y="36" text-anchor="middle" font-family="monospace" font-size="29" font-weight="700"
+      letter-spacing="0.06em" fill="#e2f1ff" filter="url(#f-title)">COMFYUI_MD_NODES</text>
+<text x="345" y="54" text-anchor="middle" font-family="monospace" font-size="10.5" fill="#4b93e6"
+      letter-spacing="0.04em">71 Custom Nodes for Diffusion, Audio Mastering &amp; Workflow Ops</text>
+
+<!-- ======================================================================
+     PANEL 1: DIFFUSION (Samplers, Schedulers & Guidance)
+====================================================================== -->
+<g transform="translate(24, 72)">
+  <rect width="204" height="176" rx="6" fill="url(#g-panel)" stroke="#1b3048" stroke-width="1"/>
+  <text x="12" y="18" font-family="monospace" font-size="10" font-weight="700" fill="#00d8ff">01 // DIFFUSION</text>
+  <text x="192" y="18" text-anchor="end" font-family="monospace" font-size="8.5" fill="#486884">14 NODES</text>
+  <line x1="12" y1="25" x2="192" y2="25" stroke="#16283c" stroke-width="0.8"/>
+
+  <!-- Sigma axes -->
+  <line x1="20" y1="40"  x2="20"  y2="146" stroke="#243a52" stroke-width="0.9"/>
+  <line x1="20" y1="146" x2="188" y2="146" stroke="#243a52" stroke-width="0.9"/>
+
+  <!-- Reference linear sigma line -->
+  <line x1="24" y1="46" x2="184" y2="142" stroke="#1d354f" stroke-width="1" stroke-dasharray="3,3"/>
+
+  <!-- Mid-sigma curvature zone -->
+  <rect x="74" y="42" width="46" height="104" fill="#00d8ff" opacity="0.06">
+    <animate attributeName="opacity" values="0.04;0.13;0.04" dur="3.8s" repeatCount="indefinite"/>
+  </rect>
+
+  <!-- Step cluster ticks along bottom -->
+  <g stroke="#2a5578" stroke-width="1.2">
+    <line x1="30"  y1="142" x2="30"  y2="146"/>
+    <line x1="52"  y1="142" x2="52"  y2="146"/>
+    <line x1="76"  y1="140" x2="76"  y2="146"/>
+    <line x1="88"  y1="140" x2="88"  y2="146"/>
+    <line x1="99"  y1="140" x2="99"  y2="146"/>
+    <line x1="110" y1="140" x2="110" y2="146"/>
+    <line x1="126" y1="142" x2="126" y2="146"/>
+    <line x1="152" y1="142" x2="152" y2="146"/>
+    <line x1="180" y1="142" x2="180" y2="146"/>
+  </g>
+
+  <!-- Hybrid / GITS S-curve sigma decay -->
+  <path d="M 24,46 C 58,48 76,84 100,104 C 124,124 146,138 184,142"
+        fill="none" stroke="url(#g-cyan)" stroke-width="2.2" stroke-linecap="round" filter="url(#f-line)"/>
+
+  <!-- PingPong echo nodes -->
+  <circle cx="76"  cy="84"  r="2.4" fill="#38bdf8" opacity="0.8"/>
+  <circle cx="100" cy="104" r="2.4" fill="#00e5ff" opacity="0.9"/>
+  <circle cx="126" cy="124" r="2.4" fill="#38bdf8" opacity="0.8"/>
+
+  <!-- Glowing particle on schedule -->
+  <circle r="3.4" fill="#00f0ff" filter="url(#f-glow)">
+    <animateMotion dur="3.4s" repeatCount="indefinite" path="M 24,46 C 58,48 76,84 100,104 C 124,124 146,138 184,142"/>
+  </circle>
+
+  <text x="12" y="166" font-family="monospace" font-size="8.5" fill="#52728e">PingPong - AMED - Hybrid - APG</text>
+</g>
+
+<!-- ======================================================================
+     PANEL 2: AUDIO DSP & ACE-STEP (Mastering, LUFS & EQ)
+====================================================================== -->
+<g transform="translate(243, 72)">
+  <rect width="204" height="176" rx="6" fill="url(#g-panel)" stroke="#1b3048" stroke-width="1"/>
+  <text x="12" y="18" font-family="monospace" font-size="10" font-weight="700" fill="#f59e0b">02 // AUDIO DSP</text>
+  <text x="192" y="18" text-anchor="end" font-family="monospace" font-size="8.5" fill="#486884">17 NODES</text>
+  <line x1="12" y1="25" x2="192" y2="25" stroke="#16283c" stroke-width="0.8"/>
+
+  <!-- Ceiling / -14 LUFS target line -->
+  <line x1="16" y1="54" x2="188" y2="54" stroke="#f59e0b" stroke-width="0.8" stroke-dasharray="3,3" opacity="0.55"/>
+  <text x="186" y="49" text-anchor="end" font-family="monospace" font-size="7.5" fill="#d97706">-14 LUFS</text>
+
+  <!-- Baseline -->
+  <line x1="16" y1="146" x2="188" y2="146" stroke="#243a52" stroke-width="0.9"/>
+
+  <!-- 12-band animated studio spectrum bars -->
+  <g fill="url(#g-bar)" opacity="0.88">
+    <rect x="20"  y="96"  width="9" height="50" rx="1.5"><animate attributeName="height" values="42;58;46;54;42" dur="2.1s" repeatCount="indefinite"/><animate attributeName="y" values="104;88;100;92;104" dur="2.1s" repeatCount="indefinite"/></rect>
+    <rect x="34"  y="76"  width="9" height="70" rx="1.5"><animate attributeName="height" values="66;82;58;76;66" dur="1.9s" repeatCount="indefinite"/><animate attributeName="y" values="80;64;88;70;80" dur="1.9s" repeatCount="indefinite"/></rect>
+    <rect x="48"  y="68"  width="9" height="78" rx="1.5"><animate attributeName="height" values="76;64;86;70;76" dur="2.3s" repeatCount="indefinite"/><animate attributeName="y" values="70;82;60;76;70" dur="2.3s" repeatCount="indefinite"/></rect>
+    <rect x="62"  y="82"  width="9" height="64" rx="1.5"><animate attributeName="height" values="58;74;62;68;58" dur="2.0s" repeatCount="indefinite"/><animate attributeName="y" values="88;72;84;78;88" dur="2.0s" repeatCount="indefinite"/></rect>
+    <rect x="76"  y="74"  width="9" height="72" rx="1.5"><animate attributeName="height" values="70;56;78;64;70" dur="2.4s" repeatCount="indefinite"/><animate attributeName="y" values="76;90;68;82;76" dur="2.4s" repeatCount="indefinite"/></rect>
+    <rect x="90"  y="64"  width="9" height="82" rx="1.5"><animate attributeName="height" values="80;90;68;84;80" dur="1.8s" repeatCount="indefinite"/><animate attributeName="y" values="66;56;78;62;66" dur="1.8s" repeatCount="indefinite"/></rect>
+    <rect x="104" y="78"  width="9" height="68" rx="1.5"><animate attributeName="height" values="64;78;56;72;64" dur="2.2s" repeatCount="indefinite"/><animate attributeName="y" values="82;68;90;74;82" dur="2.2s" repeatCount="indefinite"/></rect>
+    <rect x="118" y="86"  width="9" height="60" rx="1.5"><animate attributeName="height" values="56;70;50;64;56" dur="2.5s" repeatCount="indefinite"/><animate attributeName="y" values="90;76;96;82;90" dur="2.5s" repeatCount="indefinite"/></rect>
+    <rect x="132" y="72"  width="9" height="74" rx="1.5"><animate attributeName="height" values="72;58;80;66;72" dur="2.0s" repeatCount="indefinite"/><animate attributeName="y" values="74;88;66;80;74" dur="2.0s" repeatCount="indefinite"/></rect>
+    <rect x="146" y="88"  width="9" height="58" rx="1.5"><animate attributeName="height" values="54;68;48;60;54" dur="2.3s" repeatCount="indefinite"/><animate attributeName="y" values="92;78;98;86;92" dur="2.3s" repeatCount="indefinite"/></rect>
+    <rect x="160" y="98"  width="9" height="48" rx="1.5"><animate attributeName="height" values="44;58;40;52;44" dur="1.9s" repeatCount="indefinite"/><animate attributeName="y" values="102;88;106;94;102" dur="1.9s" repeatCount="indefinite"/></rect>
+    <rect x="174" y="108" width="9" height="38" rx="1.5"><animate attributeName="height" values="34;48;30;42;34" dur="2.1s" repeatCount="indefinite"/><animate attributeName="y" values="112;98;116;104;112" dur="2.1s" repeatCount="indefinite"/></rect>
+  </g>
+
+  <!-- Mastering AutoEQ contour curve -->
+  <path d="M 18,96 C 46,66 78,76 102,66 C 128,58 154,84 186,98"
+        fill="none" stroke="url(#g-amber)" stroke-width="2.0" stroke-linecap="round" filter="url(#f-line)"/>
+
+  <!-- Glowing EQ tracer dot -->
+  <circle r="3.2" fill="#fbbf24" filter="url(#f-glow)">
+    <animateMotion dur="3.6s" repeatCount="indefinite" path="M 18,96 C 46,66 78,76 102,66 C 128,58 154,84 186,98"/>
+  </circle>
+
+  <text x="12" y="166" font-family="monospace" font-size="8.5" fill="#52728e">AutoMaster - AutoEQ - ACE-Step</text>
+</g>
+
+<!-- ======================================================================
+     PANEL 3: GUARDIANS & OPS (NaN Shield, VRAM Canary & Automation)
+====================================================================== -->
+<g transform="translate(462, 72)">
+  <rect width="204" height="176" rx="6" fill="url(#g-panel)" stroke="#1b3048" stroke-width="1"/>
+  <text x="12" y="18" font-family="monospace" font-size="10" font-weight="700" fill="#10b981">03 // GUARDIANS</text>
+  <text x="192" y="18" text-anchor="end" font-family="monospace" font-size="8.5" fill="#486884">40 NODES</text>
+  <line x1="12" y1="25" x2="192" y2="25" stroke="#16283c" stroke-width="0.8"/>
+
+  <!-- Rotating manifold shield ring -->
+  <circle cx="62" cy="90" r="32" fill="none" stroke="#10b981" stroke-width="1" stroke-dasharray="4,4" opacity="0.55">
+    <animateTransform attributeName="transform" type="rotate" from="0 62 90" to="360 62 90" dur="14s" repeatCount="indefinite"/>
+  </circle>
+  <circle cx="62" cy="90" r="21" fill="none" stroke="#22d3ee" stroke-width="0.9" stroke-dasharray="2,3" opacity="0.65">
+    <animateTransform attributeName="transform" type="rotate" from="360 62 90" to="0 62 90" dur="9s" repeatCount="indefinite"/>
+  </circle>
+  <circle cx="62" cy="90" r="4.5" fill="#10b981" filter="url(#f-glow)">
+    <animate attributeName="opacity" values="0.65;1;0.65" dur="2.2s" repeatCount="indefinite"/>
+  </circle>
+
+  <!-- Telemetry readout lines (right side of panel 3) -->
+  <g font-family="monospace" font-size="8.2">
+    <text x="108" y="64" fill="#64748b">NAN GUARD</text>
+    <text x="188" y="64" text-anchor="end" fill="#10b981">PASS</text>
+    <line x1="108" y1="70" x2="188" y2="70" stroke="#16283c" stroke-width="0.7"/>
+
+    <text x="108" y="86" fill="#64748b">SANITIZER</text>
+    <text x="188" y="86" text-anchor="end" fill="#22d3ee">LOCK</text>
+    <line x1="108" y1="92" x2="188" y2="92" stroke="#16283c" stroke-width="0.7"/>
+
+    <text x="108" y="108" fill="#64748b">VRAM/TEMP</text>
+    <text x="188" y="108" text-anchor="end" fill="#34d399">SAFE</text>
+    <line x1="108" y1="114" x2="188" y2="114" stroke="#16283c" stroke-width="0.7"/>
+  </g>
+
+  <!-- Live heartbeat stability trace -->
+  <path d="M 18,138 L 56,138 L 66,126 L 74,146 L 84,132 L 92,138 L 188,138"
+        fill="none" stroke="url(#g-emerald)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" filter="url(#f-line)"/>
+  <circle r="3.0" fill="#34d399" filter="url(#f-glow)">
+    <animateMotion dur="3.0s" repeatCount="indefinite" path="M 18,138 L 56,138 L 66,126 L 74,146 L 84,132 L 92,138 L 188,138"/>
+  </circle>
+
+  <text x="12" y="166" font-family="monospace" font-size="8.5" fill="#52728e">NaN Guard - VRAM Canary - Ops</text>
+</g>
+
+<!-- Footer Divider + Badges + Branding -->
+<line x1="24" y1="268" x2="666" y2="268" stroke="#1a2b3c" stroke-width="1"/>
+
+<g font-family="monospace" font-size="9" fill="#7aa0b8">
+  <rect x="24"  y="278" width="102" height="20" rx="3" fill="#0d1826" stroke="#1b3048" stroke-width="0.7"/>
+  <text x="75"  y="291" text-anchor="middle">71 Custom Nodes</text>
+
+  <rect x="134" y="278" width="96"  height="20" rx="3" fill="#0d1826" stroke="#1b3048" stroke-width="0.7"/>
+  <text x="182" y="291" text-anchor="middle">v1.6.0 Source</text>
+
+  <rect x="238" y="278" width="100" height="20" rx="3" fill="#0d1826" stroke="#1b3048" stroke-width="0.7"/>
+  <text x="288" y="291" text-anchor="middle">Audio &amp; LUFS</text>
+
+  <rect x="346" y="278" width="104" height="20" rx="3" fill="#0d1826" stroke="#1b3048" stroke-width="0.7"/>
+  <text x="398" y="291" text-anchor="middle">ACE-Step XL</text>
+
+  <rect x="458" y="278" width="76"  height="20" rx="3" fill="#0d1826" stroke="#1b3048" stroke-width="0.7"/>
+  <text x="496" y="291" text-anchor="middle">GPL-3.0</text>
+
+  <rect x="542" y="278" width="124" height="20" rx="3" fill="#0d1826" stroke="#1b3048" stroke-width="0.7"/>
+  <text x="604" y="291" text-anchor="middle">MDMAchine Audio</text>
+</g>
+
+<text x="345" y="328" text-anchor="middle" font-family="monospace" font-size="9.5" fill="#3b566e">
+  MDMAchine Audio - A&amp;E Concepts 2026 - https://mdmachine.audio
+</text>
+</svg>

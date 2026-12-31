@@ -1,10 +1,10 @@
-# flashinfer is optional — install the wheel matching your CUDA/torch version:
+# flashinfer is optional - install the wheel matching your CUDA/torch version:
 # uv pip install flashinfer -i https://flashinfer.ai/whl/cu130/torch2.11/
 
 [project]
 name = "ComfyUI_MD_Nodes"
 version = "1.6.0"
-description = "Advanced ComfyUI custom nodes for diffusion models — audio, image, video, and GGUF workflows."
+description = "71 ComfyUI custom nodes for diffusion samplers, schedulers, audio mastering, ACE-Step XL, and workflow safety."
 authors = [
     { name = "MDMAchine" },
 ]
@@ -42,3 +42,8 @@ dependencies = [
 
 [project.license]
 text = "GPL-3.0-or-later"
+
+[project.urls]
+Homepage = "https://mdmachine.audio"
+Repository = "https://github.com/MDMAchine/ComfyUI_MD_Nodes"
+Issues = "https://github.com/MDMAchine/ComfyUI_MD_Nodes/issues"

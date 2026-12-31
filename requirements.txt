@@ -1,4 +1,4 @@
-# flashinfer is optional — install the wheel matching your CUDA/torch version:
+# flashinfer is optional - install the wheel matching your CUDA/torch version:
 # uv pip install flashinfer -i https://flashinfer.ai/whl/cu130/torch2.11/
 
 bitsandbytes

@@ -1,268 +1,200 @@
-# MD_NODES
+<p align="center">
+  <img src="assets/md_nodes_header_animated.svg" alt="ComfyUI_MD_Nodes - 71 Custom Nodes for Diffusion, Audio Mastering &amp; Workflow Ops" width="100%" />
+</p>
 
-![Build Status](https://img.shields.io/badge/STATUS-ACTIVE_DEVELOPMENT-00ff00?style=flat-square)
-![License](https://img.shields.io/badge/LICENSE-GPL_v3-blue?style=flat-square)
-![Free To Use](https://img.shields.io/badge/PUBLIC_NODES-FREE_FOREVER-brightgreen?style=flat-square)
-![ComfyUI](https://img.shields.io/badge/ComfyUI-Custom_Nodes-orange?style=flat-square)
-![HOT-Step](https://img.shields.io/badge/HOT--Step--CPP-Lua_Plugins-purple?style=flat-square)
+<p align="center">
+  <img src="https://img.shields.io/badge/Release-v1.6.0-00c8ff?style=flat-square" alt="Release v1.6.0" />
+  <img src="https://img.shields.io/badge/Nodes-71%20Registered-38bdf8?style=flat-square" alt="71 Registered Nodes" />
+  <img src="https://img.shields.io/badge/Python-3.10%2B-10b981?style=flat-square&logo=python&logoColor=white" alt="Python 3.10+" />
+  <img src="https://img.shields.io/badge/License-GPL--3.0-f59e0b?style=flat-square" alt="GPL-3.0" />
+  <a href="https://mdmachine.audio"><img src="https://img.shields.io/badge/Ecosystem-MDMAchine%20Audio-1d4ed8?style=flat-square" alt="MDMAchine Audio" /></a>
+</p>
 
-```text
-▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄
-█▓▒░                                                                   ░▒▓█
-█▓▒░                        ▄▄▄████████████▄▄▄                         ░▒▓█
-█▓▒░                    ▄▄██████████████████████▄▄                     ░▒▓█
-█▓▒░                  ▄███████▓▓▒▒░░██░░▒▒▓▓███████▄                   ░▒▓█
-█▓▒░                ▄██████▓▓  ▄▄▄▄ ▒▒ ▄▄▄▄  ▓▓██████▄                 ░▒▓█
-█▓▒░               ██████▓▒  ▄██████  ██████▄  ▒▓██████                ░▒▓█
-█▓▒░        ▄▄    ██████▒░  ████████  ████████  ░▒██████    ▄▄         ░▒▓█
-█▓▒░      ▄████  ▐█████▒   █████▓▒░█  █░▒▓█████   ▒█████▌  ████▄       ░▒▓█
-█▓▒░    ▄██████  ██████░   █████████  █████████   ░██████  ██████▄     ░▒▓█
-█▓▒░   ██████▀   ██████░   █████████  █████████   ░██████   ▀██████    ░▒▓█
-█▓▒░    ▀██████  ▐█████▒   ▀█████▓▒░  ░▒▓█████▀   ▒█████▌  ██████▀     ░▒▓█
-█▓▒░      ▀████   ██████▒░  ▀███████  ███████▀  ░▒██████   ████▀       ░▒▓█
-█▓▒░        ▀▀     ██████▓▒   ▀▀████  ████▀▀   ▒▓██████     ▀▀         ░▒▓█
-█▓▒░                ▀██████▓▓    ▀▀▀  ▀▀▀    ▓▓██████▀                 ░▒▓█
-█▓▒░                 ▀███████▓▓▒▒░      ░▒▒▓▓███████▀                  ░▒▓█
-█▓▒░           ▄▄▄     ▀▀██████████▄▄▄▄██████████▀▀     ▄▄▄            ░▒▓█
-█▓▒░         ▄██████▄▄     ▀▀▀██████████████▀▀▀     ▄▄██████▄          ░▒▓█
-█▓▒░       ▄████████████▄▄▄       ▀▀▀▀▀▀       ▄▄▄████████████▄        ░▒▓█
-█▓▒░      ██████▓▓▒▒░▀███████▄▄▄          ▄▄▄███████▀░▒▒▓▓██████       ░▒▓█
-█▓▒░     ██████▒░     ░▒▀█████████▄▄  ▄▄█████████▀▒░     ░▒██████      ░▒▓█
-█▓▒░     ██████░          ░▒▀▀██████████████▀▀▒░          ░██████      ░▒▓█
-█▓▒░     ▀█████▄                ░▒▀▀██▀▀▒░                ▄█████▀      ░▒▓█
-█▓▒░       ▀█████▄                  ░░                  ▄█████▀        ░▒▓█
-█▓▒░         ▀█████▄  ┌────────────────────────────┐  ▄█████▀          ░▒▓█
-█▓▒░           ▀█████ │     M D M A   N O D E S    │ █████▀            ░▒▓█
-█▓▒░             ▀▀██ │ P U R E  D I F F U S I O N │ ██▀▀              ░▒▓█
-█▓▒░                ▀ └────────────────────────────┘ ▀                 ░▒▓█
-█▓▒░  ┌─────────────────────────────────────────────────────────────┐  ░▒▓█
-█▓▒░  │  CRACKER..: MDMAchine           PACKER....: PYTHON 3.10+    │  ░▒▓█
-█▓▒░  │  STATUS...: EUPHORIC            NODES.....: 80+ UNLOCKED    │  ░▒▓█
-█▓▒░  │  SUPPLY...: 115200 BAUD         PROTECT...: GPL v3          │  ░▒▓█
-█▓▒░  └─────────────────────────────────────────────────────────────┘  ░▒▓█
-█▓▒░                                                                   ░▒▓█
-▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
-```
+# ComfyUI_MD_Nodes
 
-## 📟 What is MD_Nodes?
+**71 open-source ComfyUI custom nodes** built by Alexander Allan (**MDMAchine Audio** / A&amp;E Concepts) for audio, image, and video diffusion workflows. Everything in this repository ships as readable GPL-3.0 Python source with no compiled binaries.
 
-**MD_Nodes** is a collection of **80+ advanced ComfyUI custom nodes** built by MDMAchine (A&E Concepts). Originally focused on audio generation workflows with ACE-Step, the suite has expanded to cover advanced sampling and scheduling, guidance systems, professional audio mastering, workflow automation, GGUF model loading, and system safety tools.
-
-**Everything in this repository is free to use. All code is open source GPL v3.**
+Originally built around **ACE-Step** audio generation pipelines, the pack covers custom ODE/SDE samplers, adaptive sigma schedulers, projected guidance, broadcast-grade audio mastering and LUFS normalization, tensor NaN/outlier guardians, hardware safety monitors, and batch workflow automation.
 
 ---
 
-## 🏗️ About This Repository
+## Suite At a Glance
 
-**License: GPL v3 — pure Python source, no compiled binaries in this release.**
-
-All `.py` files in this repo are complete, readable source code under the GNU General Public License v3. There are no hidden `.pyd` or `.so` binary cores in this initial public release — what you see is what you get.
-
-### Why GPL v3?
-- ✅ **Transparency** — Audit exactly how every node works.
-- ✅ **Community protection** — Improvements to the wrappers must be shared back.
-- ✅ **Commercial freedom** — Use these nodes in personal or commercial workflows, no restrictions.
-
-### Future Compiled Cores
-The architecture is designed to support optional `.pyd`/`.so` compiled cores for select high-value algorithms in future releases. When that happens, the compiled cores will be free to use in workflows but protected against reverse engineering. The GPL v3 Python source layer will always remain fully open. This release ships source-only.
-
----
-
-## 🔥 Node Categories
-
-### 🎨 Samplers & Schedulers
-*The engines that drive the diffusion process.*
-
-#### **PingPong Sampler FBG**
-**Bidirectional ancestral sampler with feedback guidance.**
-- **Classes**: `PingPongSamplerNodeBasic`, `PingPongSamplerNodeFBG`, `PingPongSamplerNodeLite`
-- **Features**: Feedback guidance logic, restart modes, look-back SNR smoothing, NaN recovery
-- **Use Case**: Resolves hyper-detailed textures in images or complex harmonics in audio that standard samplers turn to mush. The FBG variant is the primary production sampler for ACE-Step audio workflows.
-
-#### **AMED Sampler**
-**Adaptive multi-engine diffusion sampler.**
-- **Class**: `MD_AMED_Sampler`
-- **Features**: Multi-mode ancestral/predictor-corrector hybrid
-- **Use Case**: Finding the middle ground between fast render speed and high-quality output.
-
-#### **F-Sampler**
-**Fast sampler using Richardson extrapolation to skip steps.**
-- **Class**: `FSampler`
-- **Features**: Conservative/aggressive skip strategies, quality-preserving step reduction
-- **Use Case**: Cuts rendering time significantly while maintaining comparable output quality.
-
-#### **Hybrid Sigma Scheduler**
-**Universal precision noise scheduling with 14 curve algorithms.**
-- **Classes**: `HybridAdaptiveSigmas_Advanced`, `_Basic`, `_Lite`
-- **Modes**: Karras, Poly, AYS, Fibonacci, Exponential, Tangent, LINA, and more
-- **Use Case**: Replaces the default ComfyUI scheduler with fine-grained control over when the model focuses on broad structure vs. fine detail.
-
-#### **GITS Scheduler**
-**Gradient-informed timestep scaling.**
-- **Class**: `MD_GITS_Scheduler`
-- **Use Case**: Allocates steps where the latent is changing most rapidly, skipping over stable regions. Efficient for both audio and image generation.
-
-#### **Noise Decay Scheduler**
-**Custom decay curves for sigma scheduling.**
-- **Class**: `NoiseDecayScheduler_Custom`
-- **Use Case**: Manual control over the exact noise decay profile.
+| Domain | Nodes | Key Capabilities |
+| :--- | :---: | :--- |
+| **Diffusion Samplers, Schedulers &amp; Guidance** | 14 | PingPong FBG/Lite/Basic, AMED solver, Hybrid Adaptive &amp; GITS Boomerang schedulers, Noise Decay, APG Guider, FSampler, TPG |
+| **Audio Mastering, Broadcast LUFS &amp; Editing** | 13 | Auto Master Pro, Adaptive AutoEQ, modular Gain/EQ/Comp/Limiter chain, LUFS Normalizer, Stereo Width, Spectrum Analyzer, AAPS export |
+| **ACE-Step XL Engine &amp; Inpainting** | 4 | ACE-Step XL loader &amp; latent processor, audio-to-audio sigma denoise slicing, generative audio fill inpainting |
+| **Guardians &amp; System Safety** | 8 | NaN/Image/Audio tensor repair guardians, Universal Latent Sanitizer, Model State Reset, VRAM Canary, LLM VRAM Manager, GPU Thermal Guard |
+| **Prompting, Wildcards, Text &amp; LoRA** | 6 | Nested wildcard prompt builders, Scene Genius LLM orchestrator, dynamic LoRA stacker, text file loader &amp; context bus |
+| **Saving, Filenames, Seeds, Cache &amp; YAML** | 12 | Smart token filename builder &amp; counter, metadata-embedded media save, seed archival, conditioning disk cache, YAML config nodes |
+| **Logic, Math, Masking, Noise &amp; Maintenance** | 14 | Boolean/5-way/string switches, int/float math, timeline latent masking, LFO modulation, 5-layer noise blending, latent visualizer, repo tools |
+| **Total Registered (`__init__.py`)** | **71** | **100% pure Python source (GPL-3.0), ComfyUI Nodes 2.0 compatible** |
 
 ---
 
-### 🧭 Guidance & Optimization
-*Tools that steer generation without destroying output quality.*
+## Complete Node Catalog (71 Registered Nodes)
 
-#### **APG Guider (Forked)**
-**Adaptive Projected Gradient guidance.**
-- **Class**: `APGGuiderForked`
-- **Features**: Scheduled APG scale, CFG, and momentum by sigma
-- **Use Case**: Projects guidance math safely, allowing high prompt adherence without burning or oversaturating output.
+Every node class below is verified directly against `__init__.py` and `comfyui.json`. Click any section to expand its full table.
 
-#### **Apply TPG**
-**Token Perturbation Guidance — breaks repetitive patterns.**
-- **Class**: `MD_ApplyTPG`
-- **Use Case**: Shuffles prompt tokens at the attention level to prevent repetitive structural artifacts.
+<details>
+<summary><strong>1. Diffusion Samplers, Schedulers, Guidance &amp; Optimization (14 nodes)</strong></summary>
+
+| Node Class | Display Name | Role |
+| :--- | :--- | :--- |
+| `PingPongSamplerNodeFBG` | MD: PingPong FBG (Full Control) | Ancestral sampler with Feedback Guidance, YAML config support, and step-level steering |
+| `PingPongSamplerNodeBasic` | MD: PingPong Basic (Presets) | Preset-driven PingPong sampler for quick setup |
+| `PingPongSamplerNodeLite` | MD: PingPong Lite (Classic) | Lightweight classic PingPong sampler variant |
+| `MD_AMED_Sampler` | MD: AMED Solver (Corrected Euler) | Second-order corrected Euler ODE solver balancing render speed and fidelity |
+| `HybridAdaptiveSigmas` | MD: Hybrid Scheduler (Advanced) | Multi-zone adaptive sigma schedule splitting macro structure and fine detail allocation |
+| `HybridAdaptiveSigmas_Basic` | MD: Hybrid Scheduler (Basic) | Streamlined Hybrid Adaptive sigma scheduler |
+| `HybridAdaptiveSigmas_Lite` | MD: Hybrid Scheduler (Lite) | Minimal Hybrid Adaptive sigma scheduler |
+| `MD_GITS_Scheduler` | MD: GITS Scheduler (Boomerang) | Curvature-weighted boomerang schedule concentrating steps where the latent moves fastest |
+| `NoiseDecayScheduler_Custom` | MD: Noise Decay Scheduler (Advanced) | Custom parameterized noise decay curve scheduler |
+| `SigmaConcatenate` | MD: Sigma Concatenate | Joins two sigma schedules sequentially for multi-stage sampling |
+| `SigmaSmooth` | MD: Sigma Smooth | Applies smoothing across sigma transitions to prevent step discontinuities |
+| `APGGuiderForked` | MD: APG Guider | Adaptive Projected Guidance with sigma-scheduled CFG, momentum, and scale control |
+| `FSampler` | MD: FSampler (Speed Patcher) | Model patcher enabling conservative or aggressive step-skipping acceleration |
+| `MD_ApplyTPG` | MD: Apply TPG (Token Perturbation) | Attention-level token perturbation to break repetitive structural artifacts |
+
+</details>
+
+<details>
+<summary><strong>2. Audio Mastering, Broadcast LUFS &amp; Editing (13 nodes)</strong></summary>
+
+| Node Class | Display Name | Role |
+| :--- | :--- | :--- |
+| `MD_AutoMasterNode` | MD: Audio Auto Master Pro | One-node mastering processor with 3-band dynamics, stereo imaging, and automatic gain staging |
+| `MD_AudioAutoEQ_Adaptive` | MD: Audio Auto EQ (Adaptive) | Spectral analysis and corrective EQ to clear mud, boxiness, or upper-mid harshness |
+| `MasteringChainNode` | MD: Mastering Chain (Full) | Complete modular mastering strip in a single pass |
+| `MD_Mastering_Gain` | MD: Mastering Gain | Precision input/output gain staging stage |
+| `MD_Mastering_EQ` | MD: Mastering EQ | Dedicated mastering equalizer stage |
+| `MD_Mastering_Compressor` | MD: Mastering Compressor | Glue and dynamic control compressor stage |
+| `MD_Mastering_Limiter` | MD: Mastering Limiter | Final peak ceiling limiter stage |
+| `MD_LUFS_Normalizer` | MD: LUFS Normalizer | Integrated loudness normalization targeting Spotify, YouTube, and EBU R128 specs |
+| `MD_Stereo_Width_Controller` | MD: Stereo Width Controller | Mid/side stereo field narrowing and widening control |
+| `MD_Audio_Spectrum_Analyzer_Enhanced` | MD: Audio Analyzer (Report + LUFS) | Quantitative audio diagnostics report including integrated LUFS and spectral balance |
+| `MD_Audio_Spectrum_Visualizer` | MD: Audio Spectrum Visualizer (Plot) | Renders spectrum plots directly to ComfyUI image tensors |
+| `AdvancedAudioPreviewAndSave` | MD: Advanced Audio Preview &amp; Save | Final audio output node with WAV/FLAC/MP3/OPUS export, LUFS presets, waveform plot, and workflow JSON embedding |
+| `MD_AudioSimpleEditor` | MD: Audio Simple Editor | Trims, slices, and applies linear or exponential fades to audio tensors |
+
+</details>
+
+<details>
+<summary><strong>3. ACE-Step XL Engine &amp; Audio Inpainting (4 nodes)</strong></summary>
+
+| Node Class | Display Name | Role |
+| :--- | :--- | :--- |
+| `MD_ACE_XLLoader` | MD: ACE-Step XL Loader | Loads ACE-Step base, SFT, and turbo UNet variants with architecture detection, adapter support, and AuraFlow shift |
+| `MD_ACE_XLLatentProcessor` | MD: ACE-Step XL Latent Processor | Pre- and post-processes ACE-Step XL audio latents inside custom pipelines |
+| `MD_ACE_SigmaDenoisePatcher` | MD: ACE Sigma Denoise Patcher | Slices any existing sigma schedule for audio-to-audio restyling while preserving timing structure |
+| `MD_ACE_LatentInpaintMask` | MD: AceStep Audio Generative Fill | Masks a chosen timeline window in an audio latent to regenerate only that segment |
+
+</details>
+
+<details>
+<summary><strong>4. Guardians, Sanitization &amp; Hardware Safety (8 nodes)</strong></summary>
+
+| Node Class | Display Name | Role |
+| :--- | :--- | :--- |
+| `MD_NaN_Guardian` | MD: NaN Guardian | Detects and repairs NaN/Inf values in latent tensors before downstream nodes fail |
+| `MD_Image_Guardian` | MD: Image Guardian | Sanitizes image tensors against NaN/Inf corruption and extreme spikes |
+| `MD_Audio_Guardian` | MD: Audio Guardian | Protects audio output chains from non-finite samples and digital full-scale bursts |
+| `MD_LatentSanitizer` | MD: Universal Latent Sanitizer (Audio/Video/Image) | Clamps extreme latent outliers before VAE decode to prevent static pops and decode artifacts |
+| `MD_ModelStateReset` | MD: Model State Reset (Anti-Static) | Clears stale model internal state between runs to prevent residual static buildup |
+| `MD_VRAMCanary` | MD: VRAM Canary (Memory Guardian) | Monitors available VRAM headroom and warns or intervenes before OOM crashes |
+| `LLMVRAMManager` | MD: LLM VRAM Manager | Unloads or coordinates local LLM VRAM usage around diffusion generation passes |
+| `GPUTemperatureProtectionEnhanced` | MD: GPU Temp Protect | Tracks GPU thermals via NVML and pauses queue execution when temperatures exceed limits |
+
+</details>
+
+<details>
+<summary><strong>5. Prompting, Wildcards, Text &amp; LoRA (6 nodes)</strong></summary>
+
+| Node Class | Display Name | Role |
+| :--- | :--- | :--- |
+| `WildcardPromptBuilder` | MD: Wildcard Prompt Builder | Builds structured prompts with nested wildcard expansion |
+| `UniversalWildcardOrchestrator` | MD: Universal Wildcard Orchestrator | Multi-slot wildcard orchestration for repeatable batch variations |
+| `SceneGeniusAutocreator` | MD: Scene Genius Autocreator | Automated scene and prompt builder with optional local Ollama / LM Studio routing |
+| `AdvancedTextNode` | MD: Advanced Text Input | Multi-line text input node with workflow formatting utilities |
+| `TextFileLoader` | MD: Text File Loader | Loads prompt banks or notes directly from local text files |
+| `MD_DynamicLoRAStacker` | MD: Dynamic LoRA Stacker (Style Butler) | Dynamically stacks and weights multiple LoRA adapters from one clean interface |
+
+</details>
+
+<details>
+<summary><strong>6. Saving, Filenames, Seeds, Conditioning &amp; YAML (12 nodes)</strong></summary>
+
+| Node Class | Display Name | Role |
+| :--- | :--- | :--- |
+| `AdvancedMediaSave` | MD: Advanced Media Save | Saves image and media outputs with structured paths and embedded metadata |
+| `EnhancedSeedSaver` | MD: Enhanced Seed Saver | Logs and archives successful seeds alongside run parameters |
+| `MD_AdvancedSeedGenerator` | MD: Advanced Seed Generator | Deterministic, incremental, and randomized seed control |
+| `SmartFilenameBuilder` | MD: Smart Filename Builder | Composes clean token-based output paths and filenames |
+| `FilenameCounterNode` | MD: Filename Counter | Sequential counter helper for batch output naming |
+| `FilenameTokenReplacer` | MD: Filename Token Replacer | Substitutes dynamic metadata tokens into file path templates |
+| `MD_SaveConditioning` | MD: Save Conditioning | Caches encoded conditioning tensors to disk to skip repeated text encoding |
+| `MD_LoadConditioning` | MD: Load Conditioning | Loads cached conditioning tensors directly back into workflows |
+| `MD_YAML_Generator` | MD: YAML Configuration Tool | Generates and validates human-readable YAML node configs |
+| `MD_YAML_Utils` | MD: YAML Utils (Architect) | Parses, merges, and extracts fields from YAML configuration files |
+| `MD_WorkflowContextBus` | MD: Universal Context Bus | Carries shared workflow state cleanly across complex graphs |
+| `MD_EmptyLatentRatioSelector` | MD: Empty Latent Ratio Select | Creates empty latents from preset aspect ratios and resolution targets |
+
+</details>
+
+<details>
+<summary><strong>7. Logic, Math, Masking, Noise, Modulation, Visualization &amp; Maintenance (14 nodes)</strong></summary>
+
+| Node Class | Display Name | Role |
+| :--- | :--- | :--- |
+| `MD_AnySwitch` | MD: Any Switch (Boolean) | Universal boolean-controlled 2-way type-agnostic router |
+| `MD_MultiSwitch` | MD: Multi-Way Switch (5-Path) | 5-input index-selected workflow signal switch |
+| `MD_String_Logic` | MD: String Logic (Router) | Conditional string comparison and text routing |
+| `MD_Math_Add` | MD: Math Add (Int/Float) | Dual int/float addition node |
+| `MD_Math_Subtract` | MD: Math Subtract (Int/Float) | Dual int/float subtraction node |
+| `MD_Math_Multiply` | MD: Math Multiply (Int/Float) | Dual int/float multiplication node |
+| `MD_Math_Divide` | MD: Math Divide (Int/Float) | Dual int/float division node with zero-division guard |
+| `MD_Latent_Time_Mask` | MD: Latent Time Mask (Timeline Director) | Generates temporal masks along audio or video latent timelines |
+| `MD_LFO_Generator` | MD: LFO Generator (Automator) | Low-frequency oscillator waveforms for automated parameter sweeps |
+| `MD_CustomNoiseGenerator` | MD: Custom Noise Generator | Structured noise tensor synthesis beyond standard Gaussian noise |
+| `MD_MultiNoiseBlender` | MD: Noise Blender (5-Layer) | Weighted 5-layer noise blending for fine texture and cadence steering |
+| `ACE_LatentVisualizer` | MD: Latent Visualizer | Visualizes multi-channel audio/diffusion latents as diagnostic plots |
+| `MD_RepoMaintenance` | MD: Repo Fortress | Repository inspection and safe rollback helpers for custom node setups |
+| `MD_GlobalUpdateManager` | MD: Global Update Architect | Coordinated update management across installed custom node packs |
+
+</details>
 
 ---
 
-### 🎵 Audio Processing
-*Professional audio tools built directly into the ComfyUI node graph.*
+## Standalone Companion Repositories
 
-#### **Auto Master Pro**
-**Iterative mastering to hit a target LUFS and spectral profile.**
-- **Class**: `MD_AutoMasterNode`
-- **Features**: 3-band compression, stereo widening, automatic gain staging
-- **Use Case**: Makes AI-generated audio sound broadcast-ready in a single node.
+Several specialized diffusion solvers, schedulers, and audio VAE decoders originally prototyped alongside MD_Nodes now ship as dedicated standalone repositories (all GPL-3.0):
 
-#### **Audio Auto EQ**
-**One-click adaptive EQ with 18+ target profiles.**
-- **Class**: `MD_AudioAutoEQ_Adaptive`
-- **Profiles**: Vocal Clarity, Podcast, Cinematic, Warm Analog, and more
-- **Use Case**: Instantly corrects muddy, muffled, or harsh AI audio.
-
-#### **Mastering Chain (Modular)**
-**Individual mastering components for custom pipelines.**
-- **Classes**: `MasteringChainNode`, `MD_Mastering_Gain`, `MD_Mastering_EQ`, `MD_Mastering_Compressor`, `MD_Mastering_Limiter`
-- **Use Case**: Manual control over every stage of the mastering signal chain.
-
-#### **Broadcast Tools**
-**Loudness normalization for platform and broadcast standards.**
-- **Classes**: `MD_LUFS_Normalizer`, `MD_Stereo_Width_Controller`
-- **Use Case**: Hit exact LUFS targets for Spotify, YouTube, EBU R128.
-
-#### **Advanced Audio Preview & Save (AAPS)**
-**Professional audio export with metadata embedding.**
-- **Class**: `AdvancedAudioPreviewAndSave`
-- **Features**: MP3/FLAC/OPUS export, LUFS normalization presets, waveform visualization, workflow JSON embedding
-- **Use Case**: The final output node for audio workflows. Normalizes, exports, and embeds generation metadata in a single step.
-
-#### **Audio Simple Editor**
-**Sample-accurate trimming and fading.**
-- **Class**: `MD_AudioSimpleEditor`
-- **Use Case**: Slice, trim, and apply linear/exponential fades to audio tensors.
-
----
-
-### 📦 ACE Engine
-*Nodes specifically for ACE-Step audio generation models.*
-
-#### **ACE-Step XL Loader**
-**Model loader for ACE-Step 1.5 XL variants.**
-- **Class**: `MD_ACE_XLLoader`
-- **Features**: Adapter support, tunable AuraFlow shift
-- **Use Case**: Loads ACE-Step base, SFT, and turbo UNet variants with correct architecture detection.
-
-#### **ACE Sigma Denoise Patcher**
-**Slices an existing sigma schedule for audio-to-audio workflows.**
-- **Class**: `MD_ACE_SigmaDenoisePatcher`
-- **Use Case**: Feed it an existing audio file and re-generate with altered style or instrumentation while preserving the original structure.
-
-#### **AceStep Inpaint (Generative Fill)**
-**Time-based generative fill mask for audio latents.**
-- **Class**: `MD_ACE_LatentInpaintMask`
-- **Use Case**: Mask a specific time region in an audio latent and regenerate just that section.
-
----
-
-
-### 🛡️ Guardian Suite
-*Crash prevention and output quality protection.*
-
-#### **NaN / Image / Audio Guardians**
-**Multi-modal protection against math errors and artifacts.**
-- **Classes**: `MD_NaN_Guardian`, `MD_Image_Guardian`, `MD_Audio_Guardian`
-- **Use Case**: Detects and repairs NaN/Inf values in tensors before they crash ComfyUI or produce garbage output.
-
-#### **Universal Latent Sanitizer**
-**Deep-level latent repair.**
-- **Class**: `MD_LatentSanitizer`
-- **Use Case**: Clamps wild outlier values before VAE decode, eliminating static pops and decoding artifacts.
-
----
-
-### 🛠️ Workflow Automation & Utilities
-
-#### **Prompting & Wildcards**
-**Wildcard expansion, LLM integration, and scene automation.**
-- **Classes**: `WildcardPromptBuilder`, `UniversalWildcardOrchestrator`, `SceneGeniusAutocreator`
-- **Use Case**: Automate prompt generation with nested wildcard logic, local LLM routing (Ollama/LM Studio), and genre/style preset libraries.
-
-#### **YAML Configuration**
-**YAML-driven parameter systems for complex nodes.**
-- **Classes**: `MD_YAML_Generator`, `MD_YAML_Utils`
-- **Use Case**: Load and manage complex node configurations from human-readable YAML files. Used extensively by the PingPong sampler nodes.
-
-#### **Smart Filenames & Saving**
-**Intelligent filename generation with metadata embedding.**
-- **Classes**: `SmartFilenameBuilder`, `AdvancedMediaSave`
-- **Use Case**: Auto-generate organized filenames and embed generation metadata.
-
-#### **Hardware & System Management**
-**Real-time VRAM/GPU monitoring and protection.**
-- **Classes**: `MD_VRAMCanary`, `LLMVRAMManager`, `GPUTemperatureProtectionEnhanced`
-- **Use Case**: Monitor GPU temperature and VRAM headroom, pause the queue if limits are hit.
-
-#### **Seeds & Conditioning**
-**Seed management and conditioning cache.**
-- **Classes**: `EnhancedSeedSaver`, `MD_AdvancedSeedGenerator`, `MD_LoadConditioning`, `MD_SaveConditioning`
-- **Use Case**: Save favorite seeds to disk, cache expensive text encoding to speed up subsequent runs.
-
-#### **Maintenance Tools**
-**Node-based repo management.**
-- **Classes**: `MD_RepoMaintenance`, `MD_GlobalUpdateManager`, `MD_ModelStateReset`
-- **Use Case**: Update custom nodes, clear VRAM caches, roll back broken updates.
-
-#### **Math, Logic & Modulators**
-**Conditional routing and signal modulation.**
-- **Classes**: `MD_Math_Add`, `MD_Math_Subtract`, `MD_MultiSwitch`, `MD_LFO_Generator`, `MD_CustomNoiseGenerator`
-- **Use Case**: Build decision-branching workflows, modulate parameters over time with LFOs, generate custom noise patterns.
-
----
-
-## 🔗 Coming Soon
-
-These algorithms are being released as standalone repositories and ComfyUI node packages. Each pairs directly with MD_Nodes workflows.
-
-| Repo | Description |
-|------|-------------|
+| Repository | Focus |
+| :--- | :--- |
+| [MDMAchine/MD-Diffusion-Suite](https://github.com/MDMAchine/MD-Diffusion-Suite) | 65 unified diffusion algorithms (20 guiders, 19 schedulers, 25 solvers + commons) in Lua, plus 3-runtime C++20 / Python / ComfyUI flagships |
 | [MDMAchine/STORM-Sampler](https://github.com/MDMAchine/STORM-Sampler) | STORM adaptive hybrid ODE solver (STORK4 + DPM++3M) with LookBack SNR smoother |
+| [MDMAchine/MD-Trajectory-Anchor](https://github.com/MDMAchine/MD-Trajectory-Anchor) | Stateful latent path stabilizer preventing drift, tonal shift, and mid-schedule oscillation |
+| [MDMAchine/MD-Wave-Suite](https://github.com/MDMAchine/MD-Wave-Suite) | Psychoacoustic scheduler (v1.2) and Phase Inversion guider (v1.2) for flow-matching audio diffusion |
 | [MDMAchine/MD-Causal-Scheduler](https://github.com/MDMAchine/MD-Causal-Scheduler) | 14-mode causal sigma scheduler with LINA time-axis warp |
-| [MDMAchine/MD-HAP-Scheduler](https://github.com/MDMAchine/MD-HAP-Scheduler) | Hamiltonian potential well sigma scheduler |
-| [MDMAchine/MD-Audio-VAE-Tiled](https://github.com/MDMAchine/MD-Audio-VAE-Tiled) | Tiled VAE decoder for long-form audio with LSS, HPC, SCE |
+| [MDMAchine/MD-HAP-Scheduler](https://github.com/MDMAchine/MD-HAP-Scheduler) | Hamiltonian action-principle potential-well sigma scheduler |
+| [MDMAchine/MD-Audio-VAE-Tiled](https://github.com/MDMAchine/MD-Audio-VAE-Tiled) | Tiled VAE decoder for long-form audio with LSS, HPC, and SCE |
 
 ---
 
-## 🌐 HOT-Step-CPP
+## HOT-Step-CPP Upstream Integration
 
-MDMAchine has contributed several plugins to [HOT-Step-CPP](https://github.com/scragnog/HOT-Step-CPP), a C++ inference runtime with a Lua plugin system maintained by [scragnog](https://github.com/scragnog).
-
-Contributions merged upstream include the PingPong solver, Causal and HAP schedulers, STORM Guidance V2, the STORM sampler core, Seed Manager UI, and DSP improvements to the tiled decoder. More in progress including negative prompt support.
-
-If you're running HOT-Step-CPP, these plugins ship with it — no separate install needed. Check the HOT-Step-CPP repo for the full list and release notes.
+Many of the core audio diffusion algorithms here have also been contributed upstream to [HOT-Step-CPP](https://github.com/scragnog/HOT-Step-CPP), a native C++ inference runtime with a Lua plugin system maintained by [scragnog](https://github.com/scragnog). Upstream contributions include the PingPong solver, Causal and HAP schedulers, STORM Guidance V2, the STORM sampler core, Seed Manager UI, and tiled audio decoder DSP improvements. If you run HOT-Step-CPP, those plugins ship natively with the runtime.
 
 ---
 
-## 🧰 Installation
+## Installation
+
+### ComfyUI Manager (Recommended)
+
+Search for **MD_Nodes** inside ComfyUI Manager, click **Install**, and restart ComfyUI.
+
+### Manual Install
 
 ```bash
 cd path/to/ComfyUI/custom_nodes
@@ -271,109 +203,44 @@ cd ComfyUI_MD_Nodes
 pip install -r requirements.txt
 ```
 
-**Or via ComfyUI Manager:** search for **MD_Nodes** and click Install.
-
 Restart ComfyUI after installation.
 
----
+### Requirements
 
-## 📋 Requirements
-
-**Python**: 3.10+
-**ComfyUI**: Latest (Nodes 2.0 compatible)
-**PyTorch**: 2.0+ with CUDA (2.11+cu130 recommended for full feature set)
-
-**Audio nodes**: `soundfile`, `librosa`, `pyloudnorm`, `pedalboard`
-**Visualization**: `matplotlib`
-
-See `requirements.txt` for the full list.
+- **Python:** 3.10+
+- **ComfyUI:** Current release (Nodes 2.0 compatible)
+- **PyTorch:** 2.0+ with CUDA
+- **Audio &amp; DSP:** `soundfile`, `librosa`, `pyloudnorm`, `pedalboard`
+- **Visualization:** `matplotlib`
+- **Optional acceleration:** `flashinfer` (install the wheel matching your local CUDA/PyTorch version; see [`requirements.txt`](requirements.txt))
 
 ---
 
-## 🔐 License
+## License
 
-**GPL v3 — full source, no compiled binaries in this release.**
+**GPL-3.0-or-later** - full readable Python source, no compiled binaries in this release.
 
-You are free to:
-- ✅ Use in personal or commercial projects
-- ✅ Read, modify, and learn from the source code
-- ✅ Redistribute with attribution
-- ✅ Fork and create derivative works (GPL v3 terms apply)
-
-Your generated content (audio, images, video) is always 100% yours.
+- Free to use in personal and commercial workflows.
+- Free to audit, modify, and redistribute under GPL-3.0 terms.
+- Your generated outputs (audio, images, video) are always 100% yours.
 
 See [`LICENSE.md`](LICENSE.md) for full details.
 
 ---
 
-## 🚀 Roadmap
+## Credits &amp; Support
 
-### Current: June 2026 Public Release
-- [x] Full audit — GPL headers, VERSION constants, unit tests
-- [x] torchaudio fully migrated to soundfile
-- [x] IP firewall verified — no proprietary code in public repo
-- [x] HOT-Step-CPP contributions documented
-- [ ] Tooltip coverage pass (currently 66%, targeting 100%)
-- [ ] Full node documentation
-
-### Next Phase
-- [ ] Compiled core releases for select algorithms (.pyd/.so)
-- [ ] API service endpoints (Captain Quantum, SCT Analyzer, FidelityX)
-- [ ] Additional ACE-Step nodes
-- [ ] Video generation utilities
-
----
-
-## 💾 Credits
-
-| Handle | Contribution |
-|--------|-------------|
-| **MDMAchine (Alex)** | Core architecture, all nodes, HOT-Step-CPP plugins |
-| **scragnog** | HOT-Step-CPP maintainer, upstream collaboration |
-| **blepping** | Original PingPong/APG concepts |
+| Contributor | Role |
+| :--- | :--- |
+| **MDMAchine (Alexander Allan)** | Architecture, node suite, DSP &amp; HOT-Step-CPP plugins |
+| **scragnog** | HOT-Step-CPP maintainer and upstream collaboration |
+| **blepping** | Original PingPong and APG concepts |
 | **c0ffymachyne** | Audio I/O and signal processing research |
-| **Community** | Bug reports, testing, feedback |
+| **Community** | Testing, bug reports, and workflow feedback |
 
----
-
-## 🐛 Support
-
-**Issues**: [GitHub Issues](https://github.com/MDMAchine/ComfyUI_MD_Nodes/issues)
-**Discussions**: [GitHub Discussions](https://github.com/MDMAchine/ComfyUI_MD_Nodes/discussions)
-**Consulting / custom development**: mdmachine@gmail.com
-
----
-
-```text
-▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄
-█▓▒░                                                                   ░▒▓█
-█▓▒░                 ▄▄███████▄             ▄███████▄▄                 ░▒▓█
-█▓▒░              ▄█████████████▄         ▄█████████████▄              ░▒▓█
-█▓▒░            ▄██████▀▀   ▀▀████▄     ▄████▀▀   ▀▀██████▄            ░▒▓█
-█▓▒░          ▄██████▓▒░     ░▒▓████▄ ▄████▓▒░     ░▒▓██████▄          ░▒▓█
-█▓▒░         ██████▓▒░         ░▒▓███████▓▒░         ░▒▓██████         ░▒▓█
-█▓▒░        ██████▒░    ▄▄▄▄▄    ░▒█████▒░    ▄▄▄▄▄    ░▒██████        ░▒▓█
-█▓▒░       ██████░   ▄█████████▄   ░███░   ▄█████████▄   ░██████       ░▒▓█
-█▓▒░      ▐█████▌  ▄█████████████▄  ▐█▌  ▄█████████████▄  ▐█████▌      ░▒▓█
-█▓▒░      ██████  ▐██████▓▒░░▒▓████  █  ████▓▒░░▒▓██████▌  ██████      ░▒▓█
-█▓▒░      ██████  ███████▒░  ░▒█████   █████▒░  ░▒███████  ██████      ░▒▓█
-█▓▒░      ██████  ███████▓▒░░▒▓█████   █████▓▒░░▒▓███████  ██████      ░▒▓█
-█▓▒░      ▐█████▌  ▀██████████████▀  ▄  ▀██████████████▀  ▐█████▌      ░▒▓█
-█▓▒░       ██████░   ▀██████████▀   ▄█▄   ▀██████████▀   ░██████       ░▒▓█
-█▓▒░        ██████▒░    ▀▀▀▀▀▀    ▄█████▄    ▀▀▀▀▀▀    ░▒██████        ░▒▓█
-█▓▒░         ██████▓▒░          ▄████▀████▄          ░▒▓██████         ░▒▓█
-█▓▒░          ▀███████▓▓▒▒▒▒▒▓▓█████▀ ▀█████▓▓▒▒▒▒▒▓▓███████▀          ░▒▓█
-█▓▒░            ▀██████████████████▀   ▀██████████████████▀            ░▒▓█
-█▓▒░               ▀▀███████████▀▀       ▀▀███████████▀▀               ░▒▓█
-█▓▒░                                                                   ░▒▓█
-█▓▒░  ┌──[ SYSTEM OFFLINE ]─────────────────────────[ STAY PURE ]──┐   ░▒▓█
-█▓▒░  │                                                            │   ░▒▓█
-█▓▒░  │  >_ TERMINAL DISCONNECTED.                                 │   ░▒▓█
-█▓▒░  │  >_ DATA DUMP SUCCESSFUL. NO CARRIER.                      │   ░▒▓█
-█▓▒░  └────────────────────────────────────────────────────────────┘   ░▒▓█
-█▓▒░                                                                   ░▒▓█
-▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
-```
+- **Bug reports &amp; feature requests:** [GitHub Issues](https://github.com/MDMAchine/ComfyUI_MD_Nodes/issues)
+- **Workflow help &amp; discussion:** [GitHub Discussions](https://github.com/MDMAchine/ComfyUI_MD_Nodes/discussions)
+- **Website:** [https://mdmachine.audio](https://mdmachine.audio)
 
 ---
 
@@ -385,4 +252,4 @@ Part of the broader [MDMAchine Audio](https://mdmachine.audio) DSP and local aud
 - **[BALANCE](https://github.com/MDMAchine/BALANCE)** - Free loudness, true-peak, stereo, and spectrum reference meter.
 - **[BOUNCE](https://github.com/MDMAchine/BOUNCE)** - Open-source (MPL-2.0) Rust DSP + Flutter BS.1770-4 offline audio converter and analyzer.
 - **[HOT-STEP LINK](https://github.com/MDMAchine/hs-link)** - Open-source (AGPL-3.0) DAW plugin and standalone bridge for local AI music generation.
-- **Open Diffusion & Audio Math (GPL-3.0):** [MD-Diffusion-Suite](https://github.com/MDMAchine/MD-Diffusion-Suite) (80+ guiders, schedulers & solvers), [MD-Trajectory-Anchor](https://github.com/MDMAchine/MD-Trajectory-Anchor), [MD-Wave-Suite](https://github.com/MDMAchine/MD-Wave-Suite), [STORM-Sampler](https://github.com/MDMAchine/STORM-Sampler), [MD-HAP-Scheduler](https://github.com/MDMAchine/MD-HAP-Scheduler), [MD-Causal-Scheduler](https://github.com/MDMAchine/MD-Causal-Scheduler), and [MD-Audio-VAE-Tiled](https://github.com/MDMAchine/MD-Audio-VAE-Tiled).
+- **Open Diffusion &amp; Audio Math (GPL-3.0):** [MD-Diffusion-Suite](https://github.com/MDMAchine/MD-Diffusion-Suite), [MD-Trajectory-Anchor](https://github.com/MDMAchine/MD-Trajectory-Anchor), [MD-Wave-Suite](https://github.com/MDMAchine/MD-Wave-Suite), [STORM-Sampler](https://github.com/MDMAchine/STORM-Sampler), [MD-HAP-Scheduler](https://github.com/MDMAchine/MD-HAP-Scheduler), [MD-Causal-Scheduler](https://github.com/MDMAchine/MD-Causal-Scheduler), and [MD-Audio-VAE-Tiled](https://github.com/MDMAchine/MD-Audio-VAE-Tiled).

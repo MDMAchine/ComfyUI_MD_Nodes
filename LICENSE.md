@@ -62,8 +62,8 @@ High-end research nodes including `Captain Quantum` and `FidelityX` are not incl
 ## TL;DR FOR USERS
 
 * ✅ **Everything in this repo is FREE to use** (personal and commercial).
-* ✅ **Full source code** — study it, learn from it, modify it.
+* ✅ **Full source code** - study it, learn from it, modify it.
 * ✅ **Output is Yours**: You own 100% of the media you generate with these tools.
-* ❌ **Don't reverse engineer compiled cores** — if and when distributed, use them freely but do not attempt to decompile.
+* ❌ **Don't reverse engineer compiled cores** - if and when distributed, use them freely but do not attempt to decompile.
 
 **Questions?** mdmachine@gmail.com
